@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Level Up Your Productivity</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#9565ff">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">⚡ TaskFlow</div>
+
+        <div class="profile">
+            <div class="avatar">🚀</div>
+            <h3>Productivity Hero</h3>
+            <p id="levelName">Level 1 Explorer</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MENU</p>
+
+            <button class="nav-btn active" data-filter="all">🏠 All Missions</button>
+            <button class="nav-btn" data-filter="pending">⏳ Pending</button>
+            <button class="nav-btn" data-filter="completed">✅ Completed</button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button id="themeBtn" class="theme-btn">🌙 Change Theme</button>
+            <p>Make today count ✨</p>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Welcome back, Hero! 👋</h1>
+                <p id="todayDate">Your next achievement is waiting.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="xp-pill">⭐ <span id="topXP">0</span> XP</span>
+                <span class="streak-pill">🔥 <span id="streak">0</span> Day Streak</span>
+            </div>
+        </header>
+
+
+        <!-- Level Card -->
+        <section class="level-card">
+            <div>
+                <span class="small-label">YOUR CURRENT LEVEL</span>
+                <h2 id="levelNumber">LEVEL 1</h2>
+                <p id="levelMessage">Keep completing missions to level up!</p>
+
+                <div class="level-progress">
+                    <div id="xpBar"></div>
+                </div>
+
+                <p class="xp-caption" id="xpText">0 / 100 XP to next level</p>
+            </div>
+
+            <div class="trophy">🏆</div>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>📋</span>
+                <p>Total Missions</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>⏳</span>
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>✅</span>
+                <p>Completed</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🎯</span>
+                <p>Completion</p>
+                <h2 id="completionRate">0%</h2>
+            </div>
+        </section>
+
+
+        <div class="content-grid">
+
+            <!-- Task Section -->
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>🎯 Today's Missions</h2>
+                        <p>Complete tasks and earn XP rewards.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <input type="text" id="taskInput"
+                           placeholder="What is your next mission?"
+                           maxlength="100" required>
+
+                    <select id="category">
+                        <option value="Study">📚 Study</option>
+                        <option value="Work">💼 Work</option>
+                        <option value="Personal">🏠 Personal</option>
+                        <option value="Fitness">💪 Fitness</option>
+                        <option value="Other">⭐ Other</option>
+                    </select>
+
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <input type="date" id="dueDate">
+
+                    <button type="submit">+ Add Mission</button>
+                </form>
+
+                <div class="task-tools">
+                    <input type="search" id="searchInput"
+                           placeholder="🔍 Search missions...">
+
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+
+                <div id="emptyMessage" class="empty-message">
+                    <div>🎮</div>
+                    <h3>No missions found!</h3>
+                    <p>Add a new mission and start your journey.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Right Side -->
+            <aside class="right-panel">
+
+                <!-- Focus Timer -->
+                <div class="panel-card timer-card">
+                    <h3>⏱️ Focus Zone</h3>
+                    <p>Stay focused. Win your day.</p>
+
+                    <div id="timerDisplay" class="timer-display">25:00</div>
+
+                    <div class="timer-buttons">
+                        <button id="startTimer">Start</button>
+                        <button id="pauseTimer">Pause</button>
+                        <button id="resetTimer">Reset</button>
+                    </div>
+
+                    <p class="timer-note">25-minute focus session</p>
+                </div>
+
+
+                <!-- Quote -->
+                <div class="panel-card quote-card">
+                    <h3>💡 Daily Motivation</h3>
+                    <p id="quoteText">Small steps every day lead to big results.</p>
+                    <button id="newQuote">New Quote ↻</button>
+                </div>
+
+
+                <!-- Achievements -->
+                <div class="panel-card achievements-card">
+                    <h3>🏅 Achievements</h3>
+
+                    <div class="achievement" id="badgeFirst">
+                        <span>🌟</span>
+                        <div>
+                            <strong>First Mission</strong>
+                            <small>Complete your first task</small>
+                        </div>
+                        <span class="locked">🔒</span>
+                    </div>
+
+                    <div class="achievement" id="badgeFive">
+                        <span>🔥</span>
+                        <div>
+                            <strong>Task Master</strong>
+                            <small>Complete 5 tasks</small>
+                        </div>
+                        <span class="locked">🔒</span>
+                    </div>
+
+                    <div class="achievement" id="badgeTen">
+                        <span>👑</span>
+                        <div>
+                            <strong>Legend</strong>
+                            <small>Complete 10 tasks</small>
+                        </div>
+                        <span class="locked">🔒</span>
+                    </div>
+
+                    <div class="achievement" id="badgeStreak">
+                        <span>🔥</span>
+                        <div>
+                            <strong>Consistency King</strong>
+                            <small>Complete tasks on 3 days</small>
+                        </div>
+                        <span class="locked">🔒</span>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <footer>
+            Made with ❤️ to make productivity fun.
+        </footer>
+
+    </main>
+</div>
+
+<div id="celebration" class="celebration"></div>
+
+<script src="script.js"></script>
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(() => console.log("TaskFlow app is ready!"))
+                .catch(error => console.error("Service Worker error:", error));
+        });
+    }
+</script>
+<script src="script.js"></script>
+</body>
+</html>
